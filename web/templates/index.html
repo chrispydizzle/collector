@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFi Collector</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>📡 WiFi Collector</h1>
+    <div class="controls">
+      <label>From <input type="datetime-local" id="startTime"></label>
+      <label>To   <input type="datetime-local" id="endTime"></label>
+      <label>Bucket <select id="bucket">
+        <option value="1">1 min</option>
+        <option value="5" selected>5 min</option>
+        <option value="15">15 min</option>
+        <option value="60">1 hr</option>
+      </select></label>
+      <button id="refresh">Refresh</button>
+      <span class="live-badge">● LIVE</span>
+    </div>
+  </header>
+
+  <main class="bento">
+    <section class="card card--bubbles">
+      <h2>🫧 Live Device Swarm</h2>
+      <div class="viz-wrap" id="viz-bubbles"></div>
+    </section>
+    <section class="card card--radar">
+      <h2>📡 Signal Radar</h2>
+      <div class="viz-wrap" id="viz-radar"></div>
+    </section>
+
+    <section class="card card--heatmap">
+      <h2>🔥 Presence Heatmap</h2>
+      <div class="viz-wrap" id="viz-heatmap"></div>
+    </section>
+    <section class="card card--network">
+      <h2>🕸️ Probe Network</h2>
+      <div class="viz-wrap" id="viz-network"></div>
+    </section>
+
+    <section class="card card--timeline">
+      <h2>📊 Device Count Over Time <span class="hint">drag to zoom · double-click to reset</span></h2>
+      <div class="viz-wrap" id="viz-timeline"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
+

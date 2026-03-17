@@ -1,0 +1,151 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+header {
+  padding: 0.9rem 2rem;
+  background: #1a1d27;
+  border-bottom: 1px solid #2d3148;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+
+.controls {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+}
+
+.controls label { display: flex; align-items: center; gap: 0.4rem; color: #94a3b8; }
+
+.controls input[type="datetime-local"],
+.controls select {
+  background: #252836;
+  border: 1px solid #3a3f5c;
+  color: #e2e8f0;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.83rem;
+}
+
+.controls button {
+  background: #4f6ef7;
+  color: #fff;
+  border: none;
+  padding: 0.35rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+
+.controls button:hover { background: #3a58d8; }
+
+.live-badge {
+  color: #22c55e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Bento Grid ──────────────────────────────────────── */
+.bento {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 380px 300px 260px;
+  grid-template-areas:
+    "bubbles  radar"
+    "heatmap  network"
+    "timeline timeline";
+  gap: 1.25rem;
+  padding: 1.25rem 2rem;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.card--bubbles  { grid-area: bubbles; }
+.card--radar    { grid-area: radar; }
+.card--heatmap  { grid-area: heatmap; }
+.card--network  { grid-area: network; }
+.card--timeline { grid-area: timeline; }
+
+/* ── Cards ───────────────────────────────────────────── */
+.card {
+  background: #1a1d27;
+  border: 1px solid #2d3148;
+  border-radius: 14px;
+  padding: 1rem 1.2rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 0.6rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.hint {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* The div that D3 renders into — fills remaining card height */
+.viz-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.viz-wrap svg {
+  display: block;
+}
+
+/* ── Responsive: single column on small screens ──────── */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "bubbles"
+      "radar"
+      "heatmap"
+      "network"
+      "timeline";
+  }
+  .card--bubbles  { height: 380px; }
+  .card--radar    { height: 300px; }
+  .card--heatmap  { height: 260px; }
+  .card--network  { height: 340px; }
+  .card--timeline { height: 240px; }
+}
+
